@@ -5,9 +5,15 @@
 
 class Configuration {
 public:
+    static Configuration& getInstance();
+
+    Configuration(const Configuration&) = delete;
+    Configuration& operator=(const Configuration&) = delete;
 
 private:
-
+    Configuration();
+    static Configuration* instance;
+    
     std::string appName;
     std::string logLevel;
     int maxConnections;

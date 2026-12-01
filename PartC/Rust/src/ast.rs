@@ -28,3 +28,15 @@ pub fn mult(left: Expr, right: Expr) -> Expr {
 pub fn div(left: Expr, right: Expr) -> Expr {
     Expr::Div(Box::new(left), Box::new(right))
 }
+
+impl Expr{
+    pub fn eval(&self) -> i64{
+        match self{
+            Expr::Num(n) => *n,
+            Expr::Add(left, right) => left.eval() + right.eval(),
+            Expr::Sub(left, right) => left.eval() - right.eval(),
+            Expr::Mult(left, right) => left.eval() * right.eval(),
+            Expr::Div(left, right) => left.eval() / right.eval(),
+        }
+    }
+}

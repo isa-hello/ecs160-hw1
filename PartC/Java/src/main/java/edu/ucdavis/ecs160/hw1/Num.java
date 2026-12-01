@@ -10,4 +10,9 @@ public class Num implements Expr {
     public int getValue() {
         return value;
     }
+    
+    @Override 
+    public int accept(Visitor visitor){
+        return visitor.visit(this);
+    }
 }
